@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>О проекте | Food Planner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+/* ОСНОВА */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #111, #1c1c1c);
+    color: white;
+}
+
+/* NAVBAR */
+.navbar {
+    backdrop-filter: blur(10px);
+    background: rgba(0,0,0,0.6) !important;
+}
+
+/* HERO  */
+.hero {
+    padding: 140px 20px 100px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 3.2rem;
+    font-weight: 800;
+    background: linear-gradient(45deg, #ff6b35, #ff3d00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    color: #bbb;
+    max-width: 650px;
+    margin: 25px auto;
+    font-size: 18px;
+}
+
+/* СТАТИСТИКА  */
+.stats {
+    margin-top: 60px;
+}
+
+.stat-box h3 {
+    color: #ff6b35;
+    font-weight: 700;
+    font-size: 2rem;
+}
+
+.stat-box p {
+    color: #aaa;
+}
+
+/*  FEATURES  */
+.features {
+    padding: 80px 0;
+}
+
+.feature-card {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    padding: 35px;
+    text-align: center;
+    transition: 0.3s ease;
+    height: 100%;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    background: rgba(255,255,255,0.08);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.feature-icon {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+/* CTA  */
+.cta {
+    padding: 100px 20px;
+    text-align: center;
+    background: linear-gradient(45deg, #ff6b35, #ff3d00);
+}
+
+.cta h2 {
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.cta a {
+    display: inline-block;
+    padding: 14px 35px;
+    background: white;
+    color: #ff3d00;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.cta a:hover {
+    transform: scale(1.07);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/*  FOOTER */
+.footer {
+    padding: 30px 0;
+    text-align: center;
+    background: #0e0e0e;
+    color: #777;
+    font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">Food Planner</a>
+    <div class="d-flex gap-3">
+      <a class="nav-link text-white" href="menu.html">Подбор блюд</a>
+      <a class="nav-link text-white" href="about.html">О проекте</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Умный подбор блюд за секунды</h1>
+    <p>
+        Food Planner помогает подобрать рецепты по тем ингредиентам,
+        которые уже есть у тебя дома. Просто введи продукты —
+        и получи список подходящих блюд с процентом совпадения.
+    </p>
+
+    <div class="row stats justify-content-center text-center">
+        <div class="col-md-3 stat-box">
+            <h3>150+</h3>
+            <p>Рецептов</p>
+        </div>
+        <div class="col-md-3 stat-box">
+            <h3>1 сек</h3>
+            <p>Подбор блюда</p>
+        </div>
+        <div class="col-md-3 stat-box">
+            <h3>100%</h3>
+            <p>Бесплатно</p>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features container">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h4>Мгновенный поиск</h4>
+                <p>Алгоритм анализирует ингредиенты и сортирует блюда по совпадению.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon">🥗</div>
+                <h4>Умные категории</h4>
+                <p>Фильтруй по завтраку, мясу, десертам и другим типам блюд.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h4>Современный интерфейс</h4>
+                <p>Адаптивный дизайн, плавные анимации и удобная навигация.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h2>Готов подобрать своё блюдо?</h2>
+    <a href="menu.html">Начать подбор</a>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2026 Food Planner. Все права защищены.
+</div>
+
+</body>
+</html>

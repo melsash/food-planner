@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Рецепт</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #1f1f1f, #2c2c2c);
+  color: white;
+  min-height: 100vh;
+}
+
+.navbar {
+  backdrop-filter: blur(10px);
+  background: rgba(0,0,0,0.6) !important;
+}
+
+.recipe-wrapper {
+  padding-top: 100px;
+  padding-bottom: 60px;
+}
+
+.recipe-card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(15px);
+  border-radius: 25px;
+  padding: 40px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+}
+
+.recipe-title {
+  font-weight: 700;
+}
+
+.recipe-time {
+  color: #ff6b35;
+  font-weight: 600;
+}
+
+.category-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: linear-gradient(45deg, #ff6b35, #ff3d00);
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.ingredients-list li {
+  background: rgba(255,255,255,0.08);
+  border: none;
+  color: white;
+  margin-bottom: 8px;
+  border-radius: 12px;
+}
+
+.btn-back {
+  margin-top: 30px;
+  border-radius: 30px;
+  padding: 10px 25px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">Food Planner</a>
+    <div>
+      <a class="nav-link text-white" href="menu.html">Подбор блюд</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container recipe-wrapper">
+
+  <div id="recipeDetails"></div>
+
+  <div class="text-center">
+    <a href="menu.html" class="btn btn-secondary btn-back">
+      ← Назад к поиску
+    </a>
+  </div>
+
+</div>
+
+<script src="data/recipes.js"></script>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const id = Number(params.get("id"));
+const recipe = recipes.find(r => r.id === id);
+const container = document.getElementById("recipeDetails");
+
+function getCategoryLabel(category) {
+  const labels = {
+    breakfast: "🍳 Завтрак",
+    meat: "🥩 Мясное",
+    salad: "🥗 Салат",
+    fast: "⚡ Быстро",
+    dessert: "🍰 Десерт"
+  };
+  return labels[category] || "";
+}
+
+if (!recipe) {
+  container.innerHTML = `
+    <div class="alert alert-danger text-center">
+      Рецепт не найден 
+    </div>
+  `;
+} else {
+  container.innerHTML = `
+    <div class="recipe-card">
+      <div class="category-badge">
+        ${getCategoryLabel(recipe.category)}
+      </div>
+
+      <h2 class="recipe-title mb-3">${recipe.name}</h2>
+      <p class="text-muted">${recipe.description || ""}</p>
+
+      <hr>
+
+      <h5 class="recipe-time">⏱ Время приготовления</h5>
+      <p>${recipe.time}</p>
+
+      <h5 class="mt-4">🧾 Ингредиенты</h5>
+      <ul class="list-group ingredients-list">
+        ${recipe.ingredients.map(ing => `
+          <li class="list-group-item">✔ ${ing}</li>
+        `).join("")}
+      </ul>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>

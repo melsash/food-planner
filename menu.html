@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Подбор блюд</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+/* ===== ОСНОВА ===== */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1f1f1f, #2c2c2c);
+    color: white;
+    min-height: 100vh;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    backdrop-filter: blur(10px);
+    background: rgba(0,0,0,0.6) !important;
+}
+
+/* ===== СЕКЦИЯ ===== */
+.search-section {
+    padding-top: 120px;
+    padding-bottom: 60px;
+}
+
+/* ===== БЛОК ПОИСКА ===== */
+.search-box {
+    position: relative;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+/* ===== INPUT ===== */
+input.form-control {
+    border-radius: 50px;
+    padding: 14px 20px;
+    border: none;
+}
+
+input.form-control:focus {
+    box-shadow: 0 0 0 4px rgba(255,107,53,0.4);
+}
+
+/* ===== AUTOCOMPLETE ===== */
+.autocomplete-list {
+    position: absolute;
+    top: 160px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    max-height: 200px;
+    overflow-y: auto;
+    background: #ffffff;
+    color: #000;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    z-index: 999;
+}
+
+.autocomplete-item {
+    padding: 12px 18px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.autocomplete-item:hover {
+    background: #ff6b35;
+    color: white;
+}
+
+/* ===== КНОПКА ПОИСКА ===== */
+.btn-search {
+    background: linear-gradient(45deg, #ff6b35, #ff3d00);
+    border: none;
+    border-radius: 50px;
+    padding: 10px 25px;
+    font-weight: 600;
+    color: white;
+    transition: 0.3s ease;
+}
+
+.btn-search:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255,107,53,0.4);
+}
+
+/* ===== ФИЛЬТРЫ ===== */
+.category-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.filter-btn {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 8px 18px;
+    border-radius: 30px;
+    color: white;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.filter-btn:hover {
+    transform: translateY(-3px);
+    background: rgba(255,255,255,0.18);
+}
+
+.filter-btn:active {
+    transform: scale(0.92);
+}
+
+.filter-btn.active {
+    background: linear-gradient(45deg, #ff6b35, #ff3d00);
+    border: none;
+    box-shadow: 0 5px 20px rgba(255,107,53,0.4);
+}
+
+/* ===== ИСТОРИЯ ===== */
+.search-history {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.history-item {
+    display: inline-block;
+    margin: 5px;
+    padding: 6px 14px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.history-item:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+/* ===== РЕЗУЛЬТАТЫ ===== */
+#results {
+    margin-top: 50px;
+}
+
+.results-count {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: #ff6b35;
+}
+
+.loader {
+    text-align: center;
+    padding: 40px;
+    font-size: 18px;
+    opacity: 0.8;
+}
+
+.card {
+    background: white;
+    color: black;
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">Food Planner</a>
+    <div class="d-flex gap-3">
+      <a class="nav-link text-white" href="menu.html">Подбор блюд</a>
+      <a class="nav-link text-white" href="about.html">О проекте</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container search-section">
+
+    <div class="search-box text-center">
+        <h2 class="mb-3">Введите ингредиенты</h2>
+        <p class="text-muted mb-4">Например: курица, рис, лук</p>
+
+        <input type="text" 
+               id="ingredientsInput" 
+               class="form-control mb-3"
+               placeholder="сыр, мясо, лук">
+
+        <!-- AUTOCOMPLETE -->
+        <div id="autocompleteList" class="autocomplete-list d-none"></div>
+
+        <button onclick="searchRecipes()" class="btn-search">
+            Найти
+        </button>
+
+        <!-- Фильтры -->
+        <div class="category-filters">
+          <button class="filter-btn active" data-category="">🍽 Все</button>
+          <button class="filter-btn" data-category="breakfast">🍳 Завтрак</button>
+          <button class="filter-btn" data-category="meat">🥩 Мясо</button>
+          <button class="filter-btn" data-category="salad">🥗 Салаты</button>
+          <button class="filter-btn" data-category="fast">⚡ Быстро</button>
+          <button class="filter-btn" data-category="dessert">🍰 Десерты</button>
+        </div>
+
+        <!-- История -->
+        <div id="searchHistory" class="search-history"></div>
+
+    </div>
+
+    <!-- Результаты -->
+    <div id="results"></div>
+
+</div>
+
+<script src="data/recipes.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>
